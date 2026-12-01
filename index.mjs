@@ -154,10 +154,10 @@ export default async function quotaGlance(input) {
     tool: {
       quota_snapshot: {
         description:
-          '当前各供应商的额度快照：每个供应商下所有账号的额度总量、已用、剩余、消耗百分比（积分、令牌等按单位分开），3 天内到期的额度总量与到期时刻；余额型（预付费钱包）、百分比型、只有文案的供应商也在列表里，各自带上自己的口径。',
+          "A snapshot of every provider's quota: for all accounts under each provider, the total allowance, used, remaining and percent consumed (credits, tokens etc. kept apart by unit), plus how much expires within 3 days and when; balance-type (prepaid wallet), percent-only and text-only providers are listed too, each in its own terms.",
         args: { type: 'object', properties: {} },
         execute: async () => {
-          if (!latest) return '还没有读到额度快照：magpie 的额度接口或 quotas.json 都还没给出数据，稍后再试。'
+          if (!latest) return "No quota snapshot yet: neither magpie's quota API nor quotas.json has returned data. Try again shortly."
           return JSON.stringify(latest, null, 2)
         },
       },

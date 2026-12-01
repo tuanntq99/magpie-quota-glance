@@ -58,12 +58,12 @@ const BUCKET_DAYS = { d1: 1, d3: 3, d7: 7, d15: 15 }
 
 /** 单位的中文名：面板上写「积分总量」还是「令牌总量」 */
 const UNIT_LABELS = {
-  credits: '积分',
-  credit: '积分',
-  tokens: '令牌',
-  token: '令牌',
-  points: '点数',
-  point: '点数',
+  credits: 'credits',
+  credit: 'credits',
+  tokens: 'tokens',
+  token: 'tokens',
+  points: 'points',
+  point: 'points',
 }
 
 /**
@@ -90,7 +90,7 @@ export function canonicalUnit(unit) {
 
 export function unitLabel(unit) {
   const text = canonicalUnit(unit)
-  if (!text) return '额度'
+  if (!text) return 'quota'
   return UNIT_LABELS[text.toLowerCase()] || text
 }
 
@@ -436,14 +436,14 @@ export function accountOf(entry, now) {
         Math.abs(wallet.amount - track.remain) <= Math.max(1, Math.abs(track.remain) * 0.005),
     )
   if (wallet && !account.balances.length && !mirrors) {
-    account.balances.push({ name: '钱包', unit: wallet.unit, label: unitLabel(wallet.unit), amount: wallet.amount })
+    account.balances.push({ name: 'Wallet', unit: wallet.unit, label: unitLabel(wallet.unit), amount: wallet.amount })
   } else if (!wallet && entry.balance && !account.notes.length) {
-    account.notes.push({ name: '余额', text: entry.balance })
+    account.notes.push({ name: 'Balance', text: entry.balance })
   }
 
   // 读取失败之类的话，原样显示
   if (entry.error && !account.notes.some((n) => n.text === entry.error)) {
-    account.notes.push({ name: '读取', text: entry.error })
+    account.notes.push({ name: 'Error', text: entry.error })
   }
 
   account.units = [...unitMap.values()].map((track) => ({
